@@ -1,4 +1,4 @@
-﻿Source file,Source variable,Description,OMOP table,OMOP concept,Status,Notes
+Source file,Source variable,Description,OMOP table,OMOP concept,Status,Notes
 demo-diagnosis,ethnicity_concept_id,No OMOP ethnicity value in demo-diagnosis,PERSON,No matching concept,Represented (no standard concept; kept as source value),"IPCOR ethnicity context is race/ancestry, not OMOP Hispanic/Latino ethnicity."
 demo-diagnosis,race_concept_id,No source race value in demo-diagnosis,PERSON,No matching concept,Represented (no standard concept; kept as source value),No race source representation available in demo-diagnosis.
 demo-diagnosis,DiagInst,Diagnosing institute,CARE_SITE,Outpatient Visit,Converted,IPCOR confirmed patients are managed in outpatient context.
@@ -71,7 +71,6 @@ biopsy,diaggle2,+,MEASUREMENT,Gleason pattern.secondary in Prostate tumor,Conver
 biopsy,diagglesum,=,MEASUREMENT,Gleason score in Specimen Qualitative,Converted,measurement_id = hash(pseudo_id | source_table | source_column | date | value | row_number); measurement_date = matching biopsy-instance AsDt; measurement_datetime = measurement_date at 00:00:00; measurement_type_concept
 biopsy,psastatus,psa status,OBSERVATION,Prostate specific antigen measurement status,Converted,observation_type_concept_id = 32817; value_as_concept_id from categorical crosswalk; observation_source_value = source column name; value_source_value = original value.
 biopsy,mristatus,mri status,OBSERVATION,Other MRI scan [PhenX],Converted,observation_type_concept_id = 32817; value_as_concept_id from categorical crosswalk; observation_source_value = source column name; value_source_value = original value.
-biopsy,mridetails,mri details,OBSERVATION,Unresolved - MRI details,Pending clarification,observation_type_concept_id = 32817; value_as_concept_id = 0; value_as_string = original local code; observation_source_value = source column name; value_source_value = original value.
 biopsy,diagscryn,initial testing: screen/symptomatic,OBSERVATION,Cancer detection basis,Converted,observation_type_concept_id = 32817; value_as_concept_id from categorical crosswalk; observation_source_value = source column name; value_source_value = original value.
 biopsy,laterality,laterality,OBSERVATION,Specimen laterality,Converted,observation_type_concept_id = 32817; value_as_concept_id from categorical crosswalk; observation_source_value = source column name; value_source_value = original value.
 biopsy,curca2,current cancer indicator 2,CONDITION_OCCURRENCE,Malignant neoplastic disease,Converted,Other current cancer (not prostate) - create CONDITION when Yes. DRAFT generic concept (0 records / no specific concept) - confirm.
