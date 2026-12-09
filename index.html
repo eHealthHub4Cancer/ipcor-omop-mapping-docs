@@ -160,6 +160,7 @@
         <a href="#ack">Acknowledgements</a>
         <a href="#glossary">Glossary</a>
         <a href="#varlist">Variable list</a>
+        <a href="explorer.html">Variable explorer &#8599;</a>
       </nav>
     </div>
   </aside>
@@ -288,13 +289,13 @@
     </table></div>
 
     <h2 id="notmapped"><span class="n">07</span>What was not mapped, and why</h2>
-    <p>Being explicit about what is not yet mapped is part of an honest hand-off. Nothing below is an error; each is a deliberate, documented decision.</p>
+    <p>Being explicit about what is not yet mapped is part of an honest hand-off. Nothing below is an error; each is a deliberate, documented decision. For the field-by-field picture, the <a href="explorer.html">variable mapping explorer</a> is searchable and filterable: of the roughly 175 distinct clinical variables in the extract, 139 are mapped or otherwise represented and 36 are intentionally left unmapped, each with a plain-language reason and a note on where the information still lives.</p>
     <div class="tablewrap"><table>
       <thead><tr><th>Item</th><th>Why it is not mapped (yet)</th></tr></thead>
       <tbody>
         <tr><td>Patient-reported outcomes (<code>proms.csv</code>)</td><td>The baseline EPIC-26 value set is mapped in Usagi (the worklists exist), but the PROMs transformer is not yet wired into the pipeline. Only the baseline survey carries data; demographics and 6-month follow-up are empty and map when data arrives.</td></tr>
         <tr><td>Pointer / index fields</td><td>Fields such as the diagnosis PSA-level pointer are positional indices into a series, not values; not mapped to a concept by design.</td></tr>
-        <tr><td>Fields awaiting an IPCOR value crosswalk</td><td>A few treatment values (and cause of death) are kept as source strings and resolve once IPCOR confirms their value list.</td></tr>
+        <tr><td>Fields awaiting an IPCOR value crosswalk</td><td>A few treatment values are kept as source strings and resolve once IPCOR confirms their value list. Cause of death is now coded for the common causes through a seeded crosswalk, so most deaths carry a standard concept; any cause outside that seed keeps its source text until the registry's distinct values are Usagi-mapped when real death data arrives.</td></tr>
         <tr><td>Fields absent from the extract</td><td>A few dictionary fields are not yet in the extract and are pre-wired to populate when supplied (for example the ADT primary-or-salvage and stop-reason fields). ADT dose is not collected by the registry at all. The surveillance-type field and the specific ADT agent and dates are present and are mapped.</td></tr>
         <tr><td>No-suitable-concept fields</td><td>Where no standard concept fits, the value is kept with <code>concept_id = 0</code> and the original preserved, rather than forcing a misleading concept.</td></tr>
       </tbody>
@@ -484,7 +485,7 @@ cd dqd &amp;&amp; Rscript run_dqd.R                      <span class="c"># data 
     </table></div>
 
     <h2 id="varlist"><span class="n">15</span>Appendix: variable-level mapping</h2>
-    <p>Every core clinical source variable across the four files (demo-diagnosis, biopsy, sub-form, treatment; PROMs excluded), with its OMOP target and status. Repeated instances of a variable are listed once, giving 139 distinct variables.</p>
+    <p>Every core clinical source variable across the four files (demo-diagnosis, biopsy, sub-form, treatment; PROMs excluded), with its OMOP target and status. Repeated instances of a variable are listed once, giving 139 distinct variables. The 36 variables that are intentionally not mapped are not shown in the static table below; they, and these 139, are all searchable in the <a href="explorer.html">variable mapping explorer</a>.</p>
     <div class="tablewrap"><table><thead><tr><th>Status</th><th>Count</th></tr></thead><tbody><tr><td>Converted</td><td>101</td></tr><tr><td>Represented (no standard concept; kept as source value)</td><td>17</td></tr><tr><td>Pre-wired (not populated in this extract)</td><td>20</td></tr><tr><td>Pending clarification</td><td>1</td></tr></tbody></table></div>
     <h3>Converted (101)</h3>
     <div class="tablewrap"><table>
