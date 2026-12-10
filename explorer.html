@@ -212,7 +212,9 @@
       converted to a standard concept, kept as its source value where no standard concept exists, or
       pre-wired for a field the current extract does not yet carry. A variable is "not mapped" only when the
       data is genuinely not represented, and every one of those carries a documented reason. Nothing here is
-      an error; each is a deliberate decision.</div>
+      an error; each is a deliberate decision. Date columns (for example <code>DiagRdBoneScanDt</code>) are
+      not listed here: each fills the date of its own event rather than mapping to a concept, so it is
+      neither a handled variable nor unmapped.</div>
 
     <div class="hero-stats" id="stats"></div>
 
