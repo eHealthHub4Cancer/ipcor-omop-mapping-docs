@@ -289,7 +289,7 @@
     </table></div>
 
     <h2 id="notmapped"><span class="n">07</span>What was not mapped, and why</h2>
-    <p>Being explicit about what is not yet mapped is part of an honest hand-off. Nothing below is an error; each is a deliberate, documented decision. For the field-by-field picture, the <a href="explorer.html">variable mapping explorer</a> is searchable and filterable: of the roughly 174 distinct clinical variables in the extract, 138 are mapped or otherwise represented and 36 are intentionally left unmapped, each with a plain-language reason and a note on where the information still lives.</p>
+    <p>Being explicit about what is not yet mapped is part of an honest hand-off. Nothing below is an error; each is a deliberate, documented decision. For the field-by-field picture, the <a href="explorer.html">variable mapping explorer</a> is searchable and filterable: of the roughly 175 distinct clinical variables in the extract, 139 are mapped or otherwise represented and 36 are intentionally left unmapped, each with a plain-language reason and a note on where the information still lives.</p>
     <div class="tablewrap"><table>
       <thead><tr><th>Item</th><th>Why it is not mapped (yet)</th></tr></thead>
       <tbody>
@@ -485,8 +485,8 @@ cd dqd &amp;&amp; Rscript run_dqd.R                      <span class="c"># data 
     </table></div>
 
     <h2 id="varlist"><span class="n">15</span>Appendix: variable-level mapping</h2>
-    <p>Every core clinical source variable across the four files (demo-diagnosis, biopsy, sub-form, treatment; PROMs excluded), with its OMOP target and status. Repeated instances of a variable are listed once, giving 138 distinct variables. The 36 variables that are intentionally not mapped are not shown in the static table below; they, and these 138, are all searchable in the <a href="explorer.html">variable mapping explorer</a>.</p>
-    <div class="tablewrap"><table><thead><tr><th>Status</th><th>Count</th></tr></thead><tbody><tr><td>Converted</td><td>101</td></tr><tr><td>Represented (no standard concept; kept as source value)</td><td>17</td></tr><tr><td>Pre-wired (not populated in this extract)</td><td>20</td></tr></tbody></table></div>
+    <p>Every core clinical source variable across the four files (demo-diagnosis, biopsy, sub-form, treatment; PROMs excluded), with its OMOP target and status. Repeated instances of a variable are listed once, giving 139 distinct variables. The 36 variables that are intentionally not mapped are not shown in the static table below; they, and these 139, are all searchable in the <a href="explorer.html">variable mapping explorer</a>.</p>
+    <div class="tablewrap"><table><thead><tr><th>Status</th><th>Count</th></tr></thead><tbody><tr><td>Converted</td><td>101</td></tr><tr><td>Represented (no standard concept; kept as source value)</td><td>17</td></tr><tr><td>Pre-wired (not populated in this extract)</td><td>21</td></tr></tbody></table></div>
     <h3>Converted (101)</h3>
     <div class="tablewrap"><table>
       <thead><tr><th>Source variable</th><th>File</th><th>OMOP table</th><th>OMOP concept</th></tr></thead>
@@ -617,10 +617,11 @@ cd dqd &amp;&amp; Rscript run_dqd.R                      <span class="c"># data 
         <tr><td><code>asclin</code></td><td>treatment</td><td>PROVIDER</td><td>Clinician code -&gt; provider_id via IDGenerator.provider_id (consistent hash). care_site via sub-form positional resolution; treatment institutes are multi-column + cross-cycle, so care_site may be null.</td></tr>
       </tbody>
     </table></div>
-    <h3>Pre-wired, not populated in this extract (20)</h3>
+    <h3>Pre-wired, not populated in this extract (21)</h3>
     <div class="tablewrap"><table>
       <thead><tr><th>Source variable</th><th>File</th><th>OMOP table</th><th>Reason / note</th></tr></thead>
       <tbody>
+        <tr><td><code>vitalStatus</code></td><td>demo-diagnosis</td><td>OBSERVATION</td><td>Present in the extract but every patient in cohort 1 is Alive, so no vital-status observation is emitted yet (concept 3009506, Vital status NAACCR). Activates for a cohort that includes deceased or other statuses.</td></tr>
         <tr><td><code>Ethnicity</code></td><td>demo-diagnosis</td><td>OBSERVATION</td><td>Not in the current PhD extract (held back from cohort 1 for identifiability); pre-wired so the pipeline extends automatically when the column arrives. IPCOR ethnicity is race/ancestry, not OMOP Hispanic/Latino ethnicity;</td></tr>
         <tr><td><code>County</code></td><td>demo-diagnosis</td><td>OBSERVATION</td><td>Not in the current PhD extract (held back from cohort 1 for identifiability); pre-wired so the pipeline extends automatically when the column arrives. County of residence kept in value_as_string. Canonical OMOP home is t</td></tr>
         <tr><td><code>rtprimsalpal</code></td><td>treatment</td><td>OBSERVATION</td><td>Not in the current PhD extract; pre-wired so the pipeline extends automatically when the column is present. Treatment intent -&gt; value_as_concept_id.</td></tr>
