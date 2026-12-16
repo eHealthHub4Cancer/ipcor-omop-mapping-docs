@@ -289,7 +289,7 @@
     </table></div>
 
     <h2 id="notmapped"><span class="n">07</span>What was not mapped, and why</h2>
-    <p>Being explicit about what is not yet mapped is part of an honest hand-off. Nothing below is an error; each is a deliberate, documented decision. For the field-by-field picture, the <a href="explorer.html">variable mapping explorer</a> is searchable and filterable: of the roughly 175 distinct clinical variables in the extract, 139 are mapped or otherwise represented and 36 are intentionally left unmapped, each with a plain-language reason and a note on where the information still lives.</p>
+    <p>Being explicit about what is not yet mapped is part of an honest hand-off. Nothing below is an error; each is a deliberate, documented decision. For the field-by-field picture, the <a href="explorer.html">variable mapping explorer</a> is searchable and filterable: of the roughly 175 distinct clinical variables in the extract, 144 are mapped or otherwise represented and 31 are intentionally left unmapped, each with a plain-language reason and a note on where the information still lives.</p>
     <div class="tablewrap"><table>
       <thead><tr><th>Item</th><th>Why it is not mapped (yet)</th></tr></thead>
       <tbody>
@@ -485,9 +485,9 @@ cd dqd &amp;&amp; Rscript run_dqd.R                      <span class="c"># data 
     </table></div>
 
     <h2 id="varlist"><span class="n">15</span>Appendix: variable-level mapping</h2>
-    <p>Every core clinical source variable across the four files (demo-diagnosis, biopsy, sub-form, treatment; PROMs excluded), with its OMOP target and status. Repeated instances of a variable are listed once, giving 139 distinct variables. The 36 variables that are intentionally not mapped are not shown in the static table below; they, and these 139, are all searchable in the <a href="explorer.html">variable mapping explorer</a>.</p>
-    <div class="tablewrap"><table><thead><tr><th>Status</th><th>Count</th></tr></thead><tbody><tr><td>Converted</td><td>101</td></tr><tr><td>Represented (no standard concept; kept as source value)</td><td>17</td></tr><tr><td>Pre-wired (not populated in this extract)</td><td>21</td></tr></tbody></table></div>
-    <h3>Converted (101)</h3>
+    <p>Every core clinical source variable across the four files (demo-diagnosis, biopsy, sub-form, treatment; PROMs excluded), with its OMOP target and status. Repeated instances of a variable are listed once, giving 144 distinct variables. The 31 variables that are intentionally not mapped are not shown in the static table below; they, and these 144, are all searchable in the <a href="explorer.html">variable mapping explorer</a>.</p>
+    <div class="tablewrap"><table><thead><tr><th>Status</th><th>Count</th></tr></thead><tbody><tr><td>Converted</td><td>102</td></tr><tr><td>Represented (no standard concept; kept as source value)</td><td>17</td></tr><tr><td>Pre-wired (not populated in this extract)</td><td>25</td></tr></tbody></table></div>
+    <h3>Converted (102)</h3>
     <div class="tablewrap"><table>
       <thead><tr><th>Source variable</th><th>File</th><th>OMOP table</th><th>OMOP concept</th></tr></thead>
       <tbody>
@@ -592,6 +592,7 @@ cd dqd &amp;&amp; Rscript run_dqd.R                      <span class="c"># data 
         <tr><td><code>cheagent</code></td><td>treatment</td><td>DRUG_EXPOSURE</td><td>RxNorm ingredient via crosswalk</td></tr>
         <tr><td><code>wwastype</code></td><td>treatment</td><td>OBSERVATION</td><td>Active surveillance (temp; re-coded per value)</td></tr>
         <tr><td><code>chestopreason</code></td><td>treatment</td><td>OBSERVATION</td><td>Reason for discontinuation of care plan</td></tr>
+        <tr><td><code>DateOfReferral</code></td><td>biopsy</td><td>OBSERVATION</td><td>Date of Referral (the field is itself the date, so it anchors its own observation)</td></tr>
       </tbody>
     </table></div>
     <h3>Represented without a standard concept, value kept as source (17)</h3>
@@ -617,7 +618,7 @@ cd dqd &amp;&amp; Rscript run_dqd.R                      <span class="c"># data 
         <tr><td><code>asclin</code></td><td>treatment</td><td>PROVIDER</td><td>Clinician code -&gt; provider_id via IDGenerator.provider_id (consistent hash). care_site via sub-form positional resolution; treatment institutes are multi-column + cross-cycle, so care_site may be null.</td></tr>
       </tbody>
     </table></div>
-    <h3>Pre-wired, not populated in this extract (21)</h3>
+    <h3>Pre-wired, not populated in this extract (25)</h3>
     <div class="tablewrap"><table>
       <thead><tr><th>Source variable</th><th>File</th><th>OMOP table</th><th>Reason / note</th></tr></thead>
       <tbody>
@@ -642,6 +643,10 @@ cd dqd &amp;&amp; Rscript run_dqd.R                      <span class="c"># data 
         <tr><td><code>foglyn</code></td><td>treatment</td><td>PROCEDURE_OCCURRENCE</td><td>Not in the current PhD extract; pre-wired so the pipeline extends automatically when the column is present. Focal-gland ablation of prostate procedure. FORM CODE &#x27;FOCALGLANDABLATIONTHERAPY&#x27; and the .1. instance are DERIV</td></tr>
         <tr><td><code>foglprimsal</code></td><td>treatment</td><td>OBSERVATION</td><td>Not in the current PhD extract; pre-wired so the pipeline extends automatically when the column is present. Focal ablation primary/salvage intent -&gt; value_as_concept_id. FORM CODE &#x27;FOCALGLANDABLATIONTHERAPY&#x27; and the .1. </td></tr>
         <tr><td><code>cheboneagentused</code></td><td>treatment</td><td>DRUG_EXPOSURE</td><td>Not in the current PhD extract; pre-wired. Bone-protecting agent given with chemotherapy. drug_concept_id via source_to_concept_map; only Zoledronic Acid is in the current dictionary value list - add others (e.g. denosum</td></tr>
+        <tr><td><code>MetHisType</code></td><td>demo-diagnosis</td><td>PROCEDURE_OCCURRENCE</td><td>Metastatic-biopsy procedure; each site (lymph node, bone, lung, brain, liver, other) maps to its own biopsy concept. Empty in this extract (metastatic workup not yet entered).</td></tr>
+        <tr><td><code>MetHisType</code></td><td>biopsy</td><td>PROCEDURE_OCCURRENCE</td><td>Same metastatic-biopsy procedure on the biopsy form; identical site-to-concept mapping. Empty in this extract.</td></tr>
+        <tr><td><code>ClinInType6</code></td><td>demo-diagnosis</td><td>PROCEDURE_OCCURRENCE</td><td>Diagnostic-ultrasound flag, wired like the biopsy-form ClinInType6 (Ultrasonography). Every value is No in this extract, so no rows yet.</td></tr>
+        <tr><td><code>DiagMorph3</code></td><td>demo-diagnosis</td><td>CONDITION_OCCURRENCE</td><td>Third histology slot; resolved from its ICD-O-3 code like DiagMorph1-2. Empty in this extract (0/302).</td></tr>
       </tbody>
     </table></div>
 
