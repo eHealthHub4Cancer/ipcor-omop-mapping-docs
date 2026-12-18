@@ -19,7 +19,7 @@ demo-diagnosis,DiagCoresInvol,Greatest % cancer involvement in any one biopsy co
 demo-diagnosis,DiagCoresPerPos,% positive cores,MEASUREMENT,"Percentage of prostatic tissue, obtained by needle biopsy, involved by carcinoma",Converted,value_as_number
 demo-diagnosis,DiagCoresPos,Number of positive cores,MEASUREMENT,Number of tissue cores positive for carcinoma,Converted,value_as_number
 demo-diagnosis,DiagCoresTot,Total number of cores,MEASUREMENT,Number of Cores Examined,Converted,value_as_number
-demo-diagnosis,DiagcT,Pathological T stage,MEASUREMENT,TNM Path T,Converted,value_as_concept_id via Usagi/source_to_concept_map
+demo-diagnosis,DiagcT,Clinical T stage,MEASUREMENT,TNM Clin T,Converted,clinical T stage at diagnosis (source header mislabels it Pathological; pathological T is surgery SurT); value_as_concept_id via source_to_concept_map
 demo-diagnosis,DiagGle1,Gleason score,MEASUREMENT,Gleason pattern.primary in Prostate tumor,Converted,value_as_number
 demo-diagnosis,DiagGle2,+,MEASUREMENT,Gleason pattern.secondary in Prostate tumor,Converted,value_as_number
 demo-diagnosis,DiagGleSum,=,MEASUREMENT,Gleason score in Specimen Qualitative,Converted,value_as_number
